@@ -8,7 +8,7 @@ Doosan **M0609** 협동로봇과 **OnRobot RG2** 그리퍼로 핸드드립 전 �
 사람이 손으로 하면 매번 흔들리는 나선 푸어링을 같은 궤적으로 반복하는 것이 목표였습니다.
 **비전 센서는 쓰지 않습니다.** 위치는 모두 티치펜던트로 교시한 고정 좌표(`System.drvar` 원본, [`coffee/config.py`](src/rokey/rokey/coffee/config.py))이고, 성공·실패 판정은 힘·그리퍼 신호·통신 상태로만 합니다.
 
-<details>
+<details open>
 <summary>시스템 구성도</summary>
 
 칸은 하는 일, 화살표는 주고받는 내용입니다. 노드·토픽 이름과 코드 위치는 그림 아래 표에 있습니다.
