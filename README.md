@@ -13,6 +13,11 @@ Doosan **M0609** 협동로봇과 **OnRobot RG2** 그리퍼로 핸드드립 전 �
 
 칸은 하는 일, 화살표는 주고받는 내용입니다. 노드·토픽 이름과 코드 위치는 그림 아래 표에 있습니다.
 
+![전체 구성](images/chart_system_overview.png)
+
+<details>
+<summary>Mermaid 원본</summary>
+
 ```mermaid
 flowchart TB
     BTN["주문 버튼 DI13~16<br/>(로봇 컨트롤러 입력)"] -->|"버튼 신호"| DSR
@@ -32,6 +37,8 @@ flowchart TB
     MON -->|"관리자 수동 개폐"| ONR["그리퍼 드라이버<br/>(RG2)"]
     ONR -->|"그립 폭 · 물체 감지"| CS
 ```
+
+</details>
 
 | 칸 | 코드 | 주고받는 토픽·서비스 |
 |---|---|---|
@@ -190,6 +197,11 @@ _주제별 바로가기입니다. 본문 배치 순서와 다를 수 있습니�
 4. `set_singularity_handling(DR_AVOID)`를 적용합니다.
 5. 이후 다음 루프를 반복합니다.
 
+![공정 흐름](images/chart_process_flow.png)
+
+<details>
+<summary>Mermaid 원본</summary>
+
 ```mermaid
 flowchart TB
     TR([TEST_READY])
@@ -214,6 +226,8 @@ flowchart TB
     TR -->|"/test 명령<br/>TEST_READY → execute_test"| TEST
     MAIN -.->|"본 공정 중 예외"| ERR(["ERROR (screen 9)<br/>→ TEST_READY"])
 ```
+
+</details>
 
 도식에는 함수 호출과 상태 발행이 섞여 있습니다. 대문자(`TEST_READY`·`BEAN_SELECTED`·`WAIT_NEW_ORDER`·`TEST_DONE`·`TEST_ERROR`·`ERROR`)는 `/coffee_system/status` JSON의 `phase` 값입니다. 소문자(`bean_drop`…`final_drip`, `execute_test`)는 호출하는 함수입니다. 각 단계 함수도 실행 중에 자기 `phase`를 따로 발행합니다.
 
