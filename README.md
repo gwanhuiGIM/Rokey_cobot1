@@ -11,7 +11,7 @@ Doosan **M0609** 협동로봇과 **OnRobot RG2** 그리퍼로 핸드드립 전 �
 <details open>
 <summary>시스템 구성도</summary>
 
-칸은 하는 일, 화살표는 주고받는 내용입니다. 노드·토픽 이름과 코드 위치는 그림 아래 표에 있습니다.
+칸은 하는 일, 화살표는 주고받는 내용입니다. 노드·토픽 이름과 코드 위치는 그림 아래 목록에 있습니다.
 
 ![전체 구성](images/chart_system_overview.png)
 
@@ -40,14 +40,12 @@ flowchart TB
 
 </details>
 
-| 칸 | 코드 | 주고받는 토픽·서비스 |
-|---|---|---|
-| 주문 버튼 | 감지 코드 [`coffee/buttons.py`](src/rokey/rokey/coffee/buttons.py) | 로봇 상태 토픽의 DI 비트를 읽고, 상태가 안 들어오면 서비스로 직접 조회 |
-| 웹 ↔ ROS 중계 | [`web/bridge.py`](src/rokey/rokey/web/bridge.py) (`CoffeeWebBridge`), 앱 진입점 [`web/app.py`](src/rokey/rokey/web/app.py) | 구독 `/coffee_system/status` `/system_monitor/status` `/system_monitor/log` · 발행 `/coffee_system/control`(속도 변경 · 테스트) `/system_monitor/cmd`(관리자 명령) |
-| 로봇 감시 · 관리자 조작 | [`monitor_pjt/system_monitor.py`](src/rokey/rokey/monitor_pjt/system_monitor.py) (`SystemMonitor`) | 구독 `/system_monitor/cmd` · dsr `joint_states` `error` `io/ctrl_box_digital_input_state` · `OnRobotRGInput` · 발행 `/system_monitor/status` `/system_monitor/log` · dsr 서비스(`move_stop` 등) · 그리퍼 `/onrobot/sendCommand`. `/coffee_process/state`도 구독하지만 발행하는 노드가 없음([한계](#한계--미완성)) |
-| 커피 공정 진행 | [`coffee/app.py`](src/rokey/rokey/coffee/app.py), 웹 명령 처리 [`coffee/control_bridge.py`](src/rokey/rokey/coffee/control_bridge.py), 단계별 동작 [`coffee/stages/`](src/rokey/rokey/coffee/stages), 그립 감시 [`coffee/grip_monitor.py`](src/rokey/rokey/coffee/grip_monitor.py) | 구독 `/coffee_system/control` · 발행 `/coffee_system/status` · dsr `motion/*` `force/*` `io/*` `tcp/*` `drl/*` |
-| 로봇 팔 드라이버 | `src/doosan-robot2/` (`dsr_controller2`, 제조사 패키지) | 컨트롤러와 TCP/IP |
-| 그리퍼 드라이버 | [`OnRobotRGControllerServer.py`](src/onrobot-ros2/onrobot_rg_control/onrobot_rg_control/OnRobotRGControllerServer.py) | RG2와 Modbus TCP · 발행 `/OnRobotRGInput` `/onrobot/grip_detected` `/onrobot_joint_states` |
+- **주문 버튼** — 감지 코드 [`coffee/buttons.py`](src/rokey/rokey/coffee/buttons.py)<br>로봇 상태 토픽의 DI 비트를 읽고, 상태가 안 들어오면 서비스로 직접 조회
+- **웹 ↔ ROS 중계** — [`web/bridge.py`](src/rokey/rokey/web/bridge.py) (`CoffeeWebBridge`), 앱 진입점 [`web/app.py`](src/rokey/rokey/web/app.py)<br>구독 `/coffee_system/status` `/system_monitor/status` `/system_monitor/log` · 발행 `/coffee_system/control`(속도 변경 · 테스트) `/system_monitor/cmd`(관리자 명령)
+- **로봇 감시 · 관리자 조작** — [`monitor_pjt/system_monitor.py`](src/rokey/rokey/monitor_pjt/system_monitor.py) (`SystemMonitor`)<br>구독 `/system_monitor/cmd` · dsr `joint_states` `error` `io/ctrl_box_digital_input_state` · `OnRobotRGInput` · 발행 `/system_monitor/status` `/system_monitor/log` · dsr 서비스(`move_stop` 등) · 그리퍼 `/onrobot/sendCommand`. `/coffee_process/state`도 구독하지만 발행하는 노드가 없음([한계](#한계--미완성))
+- **커피 공정 진행** — [`coffee/app.py`](src/rokey/rokey/coffee/app.py), 웹 명령 처리 [`coffee/control_bridge.py`](src/rokey/rokey/coffee/control_bridge.py), 단계별 동작 [`coffee/stages/`](src/rokey/rokey/coffee/stages), 그립 감시 [`coffee/grip_monitor.py`](src/rokey/rokey/coffee/grip_monitor.py)<br>구독 `/coffee_system/control` · 발행 `/coffee_system/status` · dsr `motion/*` `force/*` `io/*` `tcp/*` `drl/*`
+- **로봇 팔 드라이버** — `src/doosan-robot2/` (`dsr_controller2`, 제조사 패키지)<br>컨트롤러와 TCP/IP
+- **그리퍼 드라이버** — [`OnRobotRGControllerServer.py`](src/onrobot-ros2/onrobot_rg_control/onrobot_rg_control/OnRobotRGControllerServer.py)<br>RG2와 Modbus TCP · 발행 `/OnRobotRGInput` `/onrobot/grip_detected` `/onrobot_joint_states`
 
 </details>
 
